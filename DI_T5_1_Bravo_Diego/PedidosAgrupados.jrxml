@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="DetallePedidos" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8ed4a101-63f7-440f-895d-ee5bd1dd209b">
-	<property name="ireport.zoom" value="1.464100000000001"/>
-	<property name="ireport.x" value="0"/>
+	<property name="ireport.zoom" value="1.4641000000000013"/>
+	<property name="ireport.x" value="250"/>
 	<property name="ireport.y" value="0"/>
 	<queryString>
 		<![CDATA[SELECT id_pedido, id_articulo, precio, unidades,
  (precio * unidades) AS total_2
 FROM detalle_pedidos
-ORDER BY id_pedido;]]>
+ORDER BY id_pedido ASC;]]>
 	</queryString>
 	<field name="id_pedido" class="java.lang.Integer">
 		<fieldDescription><![CDATA[]]></fieldDescription>
@@ -32,14 +32,101 @@ ORDER BY id_pedido;]]>
 	<variable name="total_2_1" class="java.math.BigDecimal" calculation="Sum">
 		<variableExpression><![CDATA[$F{total_2}]]></variableExpression>
 	</variable>
+	<variable name="unidadesPedido" class="java.lang.Integer" resetType="Group" resetGroup="Pedido" calculation="Sum">
+		<variableExpression><![CDATA[$F{unidades} ]]></variableExpression>
+	</variable>
+	<variable name="precioMedioPedido" class="java.math.BigDecimal" resetType="Group" resetGroup="Pedido" calculation="Average">
+		<variableExpression><![CDATA[$F{precio}]]></variableExpression>
+	</variable>
+	<variable name="importePedido" class="java.math.BigDecimal" resetType="Group" resetGroup="Pedido" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_2}]]></variableExpression>
+	</variable>
+	<variable name="lineasInforme" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{id_pedido}]]></variableExpression>
+	</variable>
+	<variable name="lineasPedido" class="java.lang.Integer" resetType="Group" resetGroup="Pedido" calculation="Count">
+		<variableExpression><![CDATA[$F{id_pedido}]]></variableExpression>
+	</variable>
+	<group name="Pedido">
+		<groupExpression><![CDATA[$F{id_pedido}]]></groupExpression>
+		<groupHeader>
+			<band height="50">
+				<staticText>
+					<reportElement x="108" y="29" width="52" height="20" uuid="378f7c52-62b8-4f4f-8f2e-ca9702e9d8a2"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[id_articulo]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="212" y="29" width="72" height="20" uuid="f2277a8f-2502-4144-95da-bcda4e3254fa"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[unidades]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="160" y="29" width="52" height="20" uuid="67c081f5-504c-4fee-bf04-3b9e12c40e6c"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[precio]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="284" y="29" width="73" height="20" uuid="628cade7-fe10-436e-b375-340f47fce337"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[Total_1]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="357" y="29" width="61" height="20" uuid="9cce84d4-e30d-4264-b28d-12cae91d3e30"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[Total_2]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="0" y="0" width="100" height="20" uuid="967d0fc2-7443-416d-accc-1d1d0722ead3"/>
+					<textFieldExpression><![CDATA["Pedido: " +$F{id_pedido}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="113">
+				<textField pattern=" #,##0">
+					<reportElement x="384" y="0" width="100" height="20" uuid="10050a59-1311-4bbc-932c-6a6487d16fe4"/>
+					<textFieldExpression><![CDATA[$V{unidadesPedido}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="284" y="0" width="100" height="20" uuid="3198d810-26ea-4312-8f3d-9ee17f7f4359"/>
+					<text><![CDATA[Unidades del pedido:]]></text>
+				</staticText>
+				<textField pattern=" #,##0">
+					<reportElement x="384" y="20" width="100" height="20" uuid="e3fab2db-fd2b-4f64-8f13-a407486f57da"/>
+					<textFieldExpression><![CDATA[$V{precioMedioPedido}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="271" y="20" width="113" height="20" uuid="4d56f766-4943-449f-a4b7-32d72f5d8f03"/>
+					<text><![CDATA[Unidades medio pedido:]]></text>
+				</staticText>
+				<textField pattern=" #,##0.00">
+					<reportElement x="384" y="40" width="100" height="20" uuid="5a9773c9-1aa4-4c79-bd9c-1fb0429afd8f"/>
+					<textFieldExpression><![CDATA[$V{importePedido}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="284" y="40" width="100" height="20" uuid="1d688465-32ac-4797-b709-fcf91a987383"/>
+					<text><![CDATA[importe Total pedido:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="250" y="60" width="134" height="20" uuid="c02bb162-0e49-4ac9-bf63-78b084646894"/>
+					<text><![CDATA[Número de lineas del pedido:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="384" y="60" width="100" height="20" uuid="a220a362-ba7a-49a8-8ec6-a429bb463192"/>
+					<textFieldExpression><![CDATA[$V{lineasPedido}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<title>
 		<band height="37" splitType="Stretch">
 			<staticText>
-				<reportElement x="212" y="17" width="124" height="20" uuid="4ff1ad7b-1bec-42f3-a069-9e7499fcc7e5"/>
-				<text><![CDATA[DETALLE DE PEDIDOS]]></text>
+				<reportElement x="145" y="17" width="191" height="20" uuid="4ff1ad7b-1bec-42f3-a069-9e7499fcc7e5"/>
+				<text><![CDATA[DETALLE DE PEDIDOS AGRUPADOS]]></text>
 			</staticText>
 		</band>
 	</title>
@@ -47,68 +134,32 @@ ORDER BY id_pedido;]]>
 		<band height="35" splitType="Stretch"/>
 	</pageHeader>
 	<columnHeader>
-		<band height="24" splitType="Stretch">
-			<staticText>
-				<reportElement x="0" y="0" width="55" height="20" uuid="9b575598-db1e-48aa-9c93-db47bc23990d"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<text><![CDATA[id_pedido]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="55" y="0" width="52" height="20" uuid="378f7c52-62b8-4f4f-8f2e-ca9702e9d8a2"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<text><![CDATA[id_articulo]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="159" y="0" width="72" height="20" uuid="f2277a8f-2502-4144-95da-bcda4e3254fa"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<text><![CDATA[unidades]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="107" y="0" width="52" height="20" uuid="67c081f5-504c-4fee-bf04-3b9e12c40e6c"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<text><![CDATA[precio]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="231" y="0" width="73" height="20" uuid="628cade7-fe10-436e-b375-340f47fce337"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<text><![CDATA[Total_1]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="304" y="0" width="61" height="20" uuid="9cce84d4-e30d-4264-b28d-12cae91d3e30"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<text><![CDATA[Total_2]]></text>
-			</staticText>
-		</band>
+		<band height="24" splitType="Stretch"/>
 	</columnHeader>
 	<detail>
 		<band height="22" splitType="Stretch">
 			<textField>
-				<reportElement x="0" y="0" width="55" height="20" uuid="3307c9b9-b64a-4590-a812-d97f20c3d604"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{id_pedido}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="55" y="0" width="52" height="20" uuid="d3ebe591-1e63-428d-8ec8-d20b60358241"/>
+				<reportElement x="108" y="2" width="52" height="20" uuid="d3ebe591-1e63-428d-8ec8-d20b60358241"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{id_articulo}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0">
-				<reportElement x="159" y="0" width="72" height="20" uuid="f49710fa-2b77-474f-a2e9-d15e2a69d341"/>
+				<reportElement x="212" y="2" width="72" height="20" uuid="f49710fa-2b77-474f-a2e9-d15e2a69d341"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{unidades}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00">
-				<reportElement x="107" y="0" width="52" height="20" uuid="92dc3113-6502-4ae6-8f2d-d182c28f3b04"/>
+				<reportElement x="160" y="2" width="52" height="20" uuid="92dc3113-6502-4ae6-8f2d-d182c28f3b04"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00">
-				<reportElement x="231" y="0" width="73" height="20" uuid="61f7d9c3-5631-468a-9622-9ed91e662bfa"/>
+				<reportElement x="284" y="2" width="73" height="20" uuid="61f7d9c3-5631-468a-9622-9ed91e662bfa"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{precio}.multiply(java.math.BigDecimal.valueOf($F{unidades}))]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00">
-				<reportElement x="304" y="0" width="61" height="20" uuid="5ef5acc5-263d-4089-b697-f2acb631f8e3"/>
+				<reportElement x="357" y="2" width="61" height="20" uuid="5ef5acc5-263d-4089-b697-f2acb631f8e3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{total_2}]]></textFieldExpression>
 			</textField>
@@ -120,36 +171,44 @@ ORDER BY id_pedido;]]>
 	<pageFooter>
 		<band height="20" splitType="Stretch">
 			<textField>
-				<reportElement x="455" y="0" width="100" height="20" uuid="9a148e25-94e9-42bc-99d6-1aed97b04038"/>
+				<reportElement x="395" y="0" width="100" height="20" uuid="9a148e25-94e9-42bc-99d6-1aed97b04038"/>
 				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="120" splitType="Stretch">
+		<band height="148" splitType="Stretch">
 			<textField pattern="#,##0">
-				<reportElement x="497" y="23" width="60" height="20" uuid="353507ef-9bb4-4212-be85-cd61dc3c72b5"/>
+				<reportElement x="422" y="24" width="60" height="20" uuid="353507ef-9bb4-4212-be85-cd61dc3c72b5"/>
 				<textFieldExpression><![CDATA[$V{unidades_1}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00">
-				<reportElement x="495" y="43" width="60" height="20" uuid="d79931f4-0542-49b0-b724-ccbb20eda75a"/>
+				<reportElement x="420" y="44" width="60" height="20" uuid="d79931f4-0542-49b0-b724-ccbb20eda75a"/>
 				<textFieldExpression><![CDATA[$V{total_2_1}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="365" y="23" width="128" height="20" uuid="32bdad65-edc8-433e-b9e9-b00ba7a71030"/>
+				<reportElement x="290" y="24" width="128" height="20" uuid="32bdad65-edc8-433e-b9e9-b00ba7a71030"/>
 				<text><![CDATA[UNIDADES TOTALES:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="365" y="43" width="128" height="20" uuid="26cea693-ad9a-434b-8fd8-87ce6b1ec7b2"/>
+				<reportElement x="290" y="44" width="128" height="20" uuid="26cea693-ad9a-434b-8fd8-87ce6b1ec7b2"/>
 				<text><![CDATA[IMPORTE TOTAL:]]></text>
 			</staticText>
 			<textField pattern="#,##0.00">
-				<reportElement x="497" y="3" width="60" height="20" uuid="adb68b62-59f0-4115-9801-8e21dd2e695a"/>
+				<reportElement x="422" y="4" width="60" height="20" uuid="adb68b62-59f0-4115-9801-8e21dd2e695a"/>
 				<textFieldExpression><![CDATA[$V{precio_1}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="365" y="3" width="128" height="20" uuid="56461d55-3e4c-465f-add8-3e51ace00ef8"/>
+				<reportElement x="290" y="4" width="128" height="20" uuid="56461d55-3e4c-465f-add8-3e51ace00ef8"/>
 				<text><![CDATA[PRECIO MEDIO:]]></text>
+			</staticText>
+			<textField pattern=" #,##0">
+				<reportElement x="422" y="64" width="100" height="20" uuid="73ceea8b-df15-4adc-985c-5422e13fca85"/>
+				<textFieldExpression><![CDATA[$V{lineasInforme}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="290" y="64" width="128" height="20" uuid="8c185ccc-01b8-4045-ac4c-13a6f5e1bb78"/>
+				<text><![CDATA[LINEAS TOTALES:]]></text>
 			</staticText>
 		</band>
 	</summary>
